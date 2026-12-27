@@ -1,0 +1,106 @@
+{
+  "gelar": [
+    {
+      "nomor": 1,
+      "nama": "Pemula",
+      "syarat": "Berhasil registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 2,
+      "nama": "Senior",
+      "syarat": "Mencapai level 50",
+      "dimiliki": false
+    },
+    {
+      "nomor": 3,
+      "nama": "Pro",
+      "syarat": "Mencapai level 150",
+      "dimiliki": false
+    },
+    {
+      "nomor": 4,
+      "nama": "Pengangguran",
+      "syarat": "Mencapai level 500",
+      "dimiliki": false
+    },
+    {
+      "nomor": 5,
+      "nama": "1 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 1 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 6,
+      "nama": "2 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 2 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 7,
+      "nama": "3 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 3 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 8,
+      "nama": "4 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 4 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 9,
+      "nama": "5 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 5 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 10,
+      "nama": "6 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 6 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 11,
+      "nama": "7 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 7 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 12,
+      "nama": "8 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 8 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 13,
+      "nama": "9 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 9 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 14,
+      "nama": "10 Tahun Bersama",
+      "syarat": "Menggunakan bot selama 10 tahun sejak tanggal registrasi",
+      "dimiliki": false
+    },
+    {
+      "nomor": 15,
+      "nama": "Miliarder",
+      "syarat": "Total aset mencapai Rp1.000.000.000",
+      "dimiliki": false
+    },
+    {
+      "nomor": 16,
+      "nama": "Triliuner",
+      "syarat": "Total aset mencapai Rp1.000.000.000.000",
+      "dimiliki": false
+    },
+    {
+      "nomor": 17,
+      "nama": "Kuadriliuner",
+      "syarat": "Total aset mencapai Rp1.000.000.000.000.000",
+      "dimiliki": false
+    }
+  ]
+}
