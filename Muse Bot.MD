@@ -177,6 +177,7 @@ Kategori menu diurutkan berdasarkan abjad.
 
 ┌─ 📋 Menu Utama
 │ ◦ .generalmenu
+│ ◦ .rpgmenu
 └───────────────
 
 · · · ✦ · · · 🎐 · · · ✦ · · ·
@@ -249,6 +250,8 @@ Perintah `.profile` menampilkan data lengkap user.
 │ Total Aset : {totalAset}
 │ Level : {level}
 │ EXP : {exp}/{expDibutuhkan}
+│ Level RPG : {levelRpg}
+│ EXP RPG : {expRpg}/{expRpgDibutuhkan}
 └───────────────
 
 · · · ✦ · · · 🎐 · · · ✦ · · ·
@@ -832,3 +835,266 @@ Contoh urutan yang benar:
 ```
 
 
+
+## 16. Update v0,2
+
+### 16.1 `.updatesystem`
+
+Perintah `.updatesystem` memperbarui sistem bot dari repository resmi:
+
+`https://github.com/cicimuse4/skill-muse-bot.git`
+
+Aturan update:
+
+1. Pasang sistem baru dari repository resmi.
+2. Hapus sistem lama yang merupakan bawaan sistem lama.
+3. Jangan hapus sistem hasil update dari user.
+4. Jika sistem yang user miliki atau hasil update user memiliki pembaruan, tanya user terlebih dahulu apakah ingin tetap menggunakan sistem dia sebelumnya atau diperbarui ke new patch.
+5. Jangan menimpa sistem user sebelum user memilih.
+
+### 16.2 Waktu dunia RPG
+
+Waktu dunia RPG berjalan lebih cepat dari waktu nyata:
+
+- 1 jam dunia RPG = 10 menit dunia nyata.
+- 1 hari dunia RPG = 4 jam dunia nyata.
+- Durasi tidur, masak, mancing, berburu, kerja, pertumbuhan tanaman, pinjaman, dan obligasi dihitung memakai waktu dunia RPG.
+- Bot harus menampilkan sisa waktu dalam jam dunia RPG dan perkiraan menit dunia nyata agar user tidak bingung.
+
+### 16.3 Level dan EXP
+
+Ada dua jenis level dan EXP yang terpisah:
+
+- Level dan EXP biasa didapat dari seberapa sering user memainkan bot.
+- Level dan EXP RPG didapat dari pengalaman berpetualang, berburu, hunting, quest, dan aktivitas lain yang berkaitan dengan RPG.
+- EXP biasa tidak boleh dicampur dengan EXP RPG.
+- Rumus EXP RPG sama seperti EXP biasa: level n membutuhkan `100 + ((n - 1) x 10)` EXP.
+- `profile.json` menyimpan level/EXP biasa dan level/EXP RPG secara terpisah.
+
+### 16.4 Pajak transaksi
+
+Setiap transaksi dikenai pajak:
+
+- Non-petualang: pajak 20%.
+- Petualang: pajak 12%.
+- Pajak berlaku untuk transaksi jual beli item, material, hasil kebun, hasil mancing, hasil berburu, dan transaksi ekonomi lain yang menghasilkan atau memindahkan uang.
+- Bot harus menampilkan harga awal, pajak, dan jumlah bersih yang diterima atau dibayar user.
+- Status petualang didapat setelah user berhasil `.daftarpetualang` di Guild.
+
+### 16.5 Gaji, harga item, dan pembaruan harian
+
+- Gaji pekerjaan mengikuti rata-rata gaji jabatan dan pekerjaan tersebut di Indonesia, dengan patokan Jakarta.
+- Harga item mengikuti rata-rata harga asli item tersebut.
+- Data gaji dan harga disimpan di `Database/rpg.json`.
+- Gaji dan harga rata-rata diperbarui setiap hari pada jam 00:00.
+- Jika data terbaru belum tersedia, bot memakai data terakhir yang tersimpan dan tidak mengarang harga atau gaji baru.
+
+### 16.6 Database RPG
+
+`Database/rpg.json` menyimpan data RPG, termasuk:
+
+- Lokasi user.
+- Status petualang.
+- HP, energi, lapar, dan haus.
+- Pekerjaan dan gaji.
+- Harga item dan gaji rata-rata.
+- Area kebun dan tanaman.
+- Pancingan, umpan, pedang, senapan, dan armor yang sedang dipakai.
+- Pinjaman dan obligasi.
+- Quest yang sedang berjalan.
+- Waktu dunia RPG terakhir diperbarui.
+
+`Database/tas.json` menyimpan item di tas user.
+
+`Database/profile.json` menyimpan nama user, nama bot, gelar aktif, uang, bank, level/EXP biasa, level/EXP RPG, dan tanggal registrasi.
+
+### 16.7 Tampilan `.rpgmenu`
+
+```text
+· · · ✦ · · · 🎐 · · · ✦ · · ·
+╭─━━━━━━━━━━━━━━━─╮
+                🎐 {namaBot}
+╰─━━━━━━━━━━━━━━━─╯
+
+┌─ 👤 User Info
+│ Nama : {namaUser}
+│ Level RPG : {levelRpg}
+│ Exp RPG : {expRpg}/{expRpgDibutuhkan}
+│ Gelar : {gelarAktif}
+│ Uang : {uang}
+│ Bank : {bank}
+│ Lokasi : {lokasi}
+└───────────────
+
+┌─ 🗺 RPG Menu
+│ ◦ .map
+│ ◦ .pergi (nomor)
+│ ◦ .profile
+│ ◦ .tas
+│ ◦ .use (item)
+│ ◦ .setarmor (item)
+└───────────────
+
+{rpg menu sesuai area}
+
+· · · ✦ · · · 🎐 · · · ✦ · · ·
+🎐 {namaBot} For You
+```
+
+Menu umum RPG dapat diakses di mana saja. Menu area hanya ditampilkan dan hanya dapat digunakan saat user berada di area tersebut.
+
+### 16.8 Map dan perjalanan
+
+`.map` menampilkan:
+
+```text
+[1] Rumah
+[2] Danau
+[3] Kebun
+[4] Hutan
+[5] Kota
+[6] Bank
+[7] Guild
+```
+
+`.pergi (nomor)` memindahkan user ke lokasi sesuai nomor map. Perjalanan memakai waktu dunia RPG dan mengurangi energi sesuai jarak. User tidak dapat memakai perintah area tujuan sebelum perjalanan selesai.
+
+### 16.9 Area Rumah
+
+```text
+┌─ 🗺 RPG Area Rumah
+│ ◦ .tidur
+│ ◦ .masak
+└───────────────
+```
+
+- `.tidur`: user tidur untuk memulihkan energi dan HP. Tidur penuh 8 jam RPG sama dengan 80 menit nyata.
+- `.masak`: memasak bahan dari tas menjadi makanan. Makanan mengurangi lapar dan dapat memberi buff sementara.
+
+### 16.10 Area Danau
+
+```text
+┌─ 🗺 RPG Area Danau
+│ ◦ .mancing
+│ ◦ .listpancingan
+│ ◦ .listumpan
+│ ◦ .setpancingan (nomor)
+│ ◦ .setumpan (nomor)
+└───────────────
+```
+
+- `.mancing` membutuhkan pancingan dan umpan yang sedang dipakai.
+- Hasil ikan dipengaruhi pancingan, umpan, cuaca, dan waktu dunia RPG.
+- Umpan berkurang setiap kali mancing.
+- Pancingan memiliki durability dan dapat rusak.
+- Ikan masuk ke tas dan dapat dimasak atau dijual dengan pajak transaksi.
+
+### 16.11 Area Kebun
+
+```text
+┌─ 🗺 RPG Area Kebun
+│ ◦ .areakebun
+│ ◦ .tanam (area)
+│ ◦ .panen (area)
+│ ◦ .pupuk (area)
+│ ◦ .siram (area)
+│ ◦ .listbibit
+│ ◦ .setbibit (nomor)
+│ ◦ .listpupuk
+│ ◦ .setpupuk
+│ ◦ .storekebun
+│ ◦ .storekebun (item)
+└───────────────
+```
+
+- `.areakebun` menampilkan area kebun, tanaman, umur tanaman, dan kondisi air.
+- `.tanam (area)` menanam bibit yang sedang dipilih pada area kosong.
+- Tanaman tumbuh mengikuti waktu dunia RPG.
+- `.siram (area)` menjaga tanaman agar tidak layu.
+- `.pupuk (area)` memakai pupuk yang sedang dipilih untuk mempercepat pertumbuhan atau meningkatkan hasil.
+- `.panen (area)` hanya dapat dilakukan saat tanaman matang.
+- `.storekebun` menampilkan toko kebun, sedangkan `.storekebun (item)` membeli item kebun dengan pajak transaksi.
+
+### 16.12 Area Hutan
+
+```text
+┌─ 🗺 RPG Area Hutan
+│ ◦ .berburu
+│ ◦ .hunting
+│ ◦ .listpedang
+│ ◦ .setpedang (nomor)
+│ ◦ .listsenapan
+│ ◦ .setsenapan (nomor)
+│ ◦ .storesenjata
+│ ◦ .storesenjata (item)
+└───────────────
+```
+
+- `.berburu` untuk hewan buruan biasa dengan risiko lebih kecil.
+- `.hunting` untuk monster atau buruan berbahaya dengan hadiah dan EXP RPG lebih besar, tetapi HP dapat berkurang.
+- Pedang, senapan, dan armor memengaruhi peluang berhasil dan besar kerusakan.
+- Hasil buruan masuk ke tas dan dapat dimasak, dipakai, atau dijual dengan pajak transaksi.
+
+### 16.13 Area Kota
+
+```text
+┌─ 🗺 RPG Area Kota
+│ ◦ .mulung
+│ ◦ .kerja
+│ ◦ .lowongan
+│ ◦ .lamar (nomor)
+└───────────────
+```
+
+- `.mulung` menghasilkan uang atau barang bekas dalam jumlah kecil dan mengurangi energi.
+- `.lowongan` menampilkan pekerjaan, syarat, jadwal, dan gaji rata-rata Jakarta.
+- `.lamar (nomor)` melamar pekerjaan sesuai nomor lowongan.
+- `.kerja` bekerja sesuai jadwal pekerjaan dan menerima gaji setelah selesai, dikurangi pajak transaksi.
+
+### 16.14 Area Bank
+
+```text
+┌─ 🗺 RPG Area Bank
+│ ◦ .setor (jumlah)
+│ ◦ .tarik (jumlah)
+│ ◦ .pinjam (jumlah)
+│ ◦ .obligasi 1b (jumlah)
+│ ◦ .obligasi 7b (jumlah)
+│ ◦ .obligasi 1t (jumlah)
+└───────────────
+```
+
+- `.setor (jumlah)` memindahkan uang ke bank.
+- `.tarik (jumlah)` mengambil uang dari bank.
+- `.pinjam (jumlah)` meminjam uang dengan bunga dan jatuh tempo yang ditampilkan sebelum user menyetujui.
+- `.obligasi 1b (jumlah)` mengunci uang selama 1 bulan dunia RPG.
+- `.obligasi 7b (jumlah)` mengunci uang selama 7 bulan dunia RPG.
+- `.obligasi 1t (jumlah)` mengunci uang selama 1 tahun dunia RPG.
+- Obligasi kembali setelah jatuh tempo beserta bunga, dikurangi pajak transaksi.
+
+### 16.15 Area Guild Petualang
+
+```text
+┌─ 🗺 RPG Area Guild Petualang
+│ ◦ .quest
+│ ◦ .infomonster
+│ ◦ .infoherbal
+│ ◦ .listmaterial
+│ ◦ .daftarpetualang
+│ ◦ .upgrade (item)
+│ ◦ .storeguild
+│ ◦ .storeguild (item)
+│ ◦ .jualmaterial (nomor) (jumlah)
+│ ◦ .belimaterial (nomor) (jumlah)
+└───────────────
+```
+
+- `.daftarpetualang` mengubah user menjadi petualang dan menurunkan pajak transaksi dari 20% menjadi 12%.
+- `.quest` menampilkan dan mengambil misi petualang.
+- `.infomonster` menampilkan informasi monster.
+- `.infoherbal` menampilkan informasi herbal.
+- `.listmaterial` menampilkan material yang dimiliki atau tersedia.
+- `.upgrade (item)` meningkatkan item memakai material dan uang.
+- `.storeguild` menampilkan toko guild, sedangkan `.storeguild (item)` membeli item guild dengan pajak transaksi.
+- `.jualmaterial (nomor) (jumlah)` menjual material dengan pajak transaksi.
+- `.belimaterial (nomor) (jumlah)` membeli material dengan pajak transaksi.
