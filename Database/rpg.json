@@ -1,0 +1,25 @@
+{
+  "lokasi": "Rumah",
+  "petualang": false,
+  "pajakTransaksiPersen": 20,
+  "hp": 100,
+  "energi": 100,
+  "lapar": 0,
+  "haus": 0,
+  "pekerjaan": null,
+  "gaji": [],
+  "hargaItem": [],
+  "terakhirUpdateHargaGaji": "",
+  "areaKebun": [],
+  "perlengkapan": {
+    "pancingan": null,
+    "umpan": null,
+    "pedang": null,
+    "senapan": null,
+    "armor": null
+  },
+  "pinjaman": [],
+  "obligasi": [],
+  "questAktif": null,
+  "waktuRpgTerakhir": ""
+}
